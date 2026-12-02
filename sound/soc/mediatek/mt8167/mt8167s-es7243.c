@@ -51,7 +51,8 @@ static const char * const mt8167_evb_pin_str[PIN_STATE_MAX] = {
 
 static void mt8167_evb_ext_spk_amp_turn_on(struct snd_soc_card *card)
 {
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 	int ret;
 
 	if (IS_ERR(card_data->pin_states[PIN_STATE_EXTAMP_ON]))
@@ -70,7 +71,8 @@ static void mt8167_evb_ext_spk_amp_turn_on(struct snd_soc_card *card)
 
 static void mt8167_evb_ext_spk_amp_turn_off(struct snd_soc_card *card)
 {
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 	int ret;
 
 	if (IS_ERR(card_data->pin_states[PIN_STATE_EXTAMP_OFF]))
@@ -92,7 +94,8 @@ static int mt8167_evb_ext_spk_amp_get(struct snd_kcontrol *kcontrol,
 	struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_card *card = snd_kcontrol_chip(kcontrol);
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 
 	ucontrol->value.integer.value[0] = card_data->ext_spk_amp_en;
 
@@ -103,7 +106,8 @@ static int mt8167_evb_ext_spk_amp_put(struct snd_kcontrol *kcontrol,
 	struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_card *card = snd_kcontrol_chip(kcontrol);
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 
 	card_data->ext_spk_amp_en = ucontrol->value.integer.value[0];
 
@@ -117,7 +121,8 @@ static int mt8167_evb_ext_spk_amp_put(struct snd_kcontrol *kcontrol,
 
 static void mt8167_evb_ext_hp_amp_turn_on(struct snd_soc_card *card)
 {
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 	int ret;
 
 	if (IS_ERR(card_data->pin_states[PIN_STATE_EXTAMP_ON]))
@@ -136,7 +141,8 @@ static void mt8167_evb_ext_hp_amp_turn_on(struct snd_soc_card *card)
 
 static void mt8167_evb_ext_hp_amp_turn_off(struct snd_soc_card *card)
 {
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 	int ret;
 
 	if (IS_ERR(card_data->pin_states[PIN_STATE_EXTAMP_OFF]))
@@ -158,7 +164,8 @@ static int mt8167_evb_ext_hp_amp_get(struct snd_kcontrol *kcontrol,
 	struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_card *card = snd_kcontrol_chip(kcontrol);
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 
 	ucontrol->value.integer.value[0] = card_data->ext_hp_amp_en;
 
@@ -169,7 +176,8 @@ static int mt8167_evb_ext_hp_amp_put(struct snd_kcontrol *kcontrol,
 	struct snd_ctl_elem_value *ucontrol)
 {
 	struct snd_soc_card *card = snd_kcontrol_chip(kcontrol);
-	struct mt8167_evb_priv *card_data = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 
 	card_data->ext_hp_amp_en = ucontrol->value.integer.value[0];
 
@@ -286,11 +294,12 @@ static const struct snd_kcontrol_new mt8167_evb_lineout_ext_amp_switch_ctrl =
 static int mt8167_evb_ext_spk_amp_wevent(struct snd_soc_dapm_widget *w,
 	struct snd_kcontrol *kcontrol, int event)
 {
-	struct snd_soc_component *codec = snd_soc_dapm_to_component(w->dapm);
-	struct mt8167_evb_priv *card_data = snd_soc_component_get_drvdata(codec);
+	struct snd_soc_card *card = snd_soc_dapm_to_card(w->dapm);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *card_data = soc_card_data->mach_priv;
 	int ret = 0;
 
-	dev_dbg(codec->dev, "%s, event %d\n", __func__, event);
+	dev_dbg(card->dev, "%s, event %d\n", __func__, event);
 
 	switch (event) {
 	case SND_SOC_DAPM_POST_PMU:
@@ -299,7 +308,7 @@ static int mt8167_evb_ext_spk_amp_wevent(struct snd_soc_dapm_widget *w,
 				card_data->pinctrl,
 				card_data->pin_states[PIN_STATE_EXTAMP_ON]);
 			if (ret)
-				dev_err(codec->dev, "%s failed to select state %d\n",
+				dev_err(card->dev, "%s failed to select state %d\n",
 					__func__, ret);
 		}
 		break;
@@ -309,7 +318,7 @@ static int mt8167_evb_ext_spk_amp_wevent(struct snd_soc_dapm_widget *w,
 				card_data->pinctrl,
 				card_data->pin_states[PIN_STATE_EXTAMP_OFF]);
 			if (ret)
-				dev_err(codec->dev, "%s failed to select state %d\n",
+				dev_err(card->dev, "%s failed to select state %d\n",
 					__func__, ret);
 		}
 		break;
@@ -646,9 +655,10 @@ static void tdmadc_supply_disable(void *r)
 
 static int mt8167_evb_suspend_post(struct snd_soc_card *card)
 {
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
 	struct mt8167_evb_priv *card_data;
 
-	card_data = snd_soc_card_get_drvdata(card);
+	card_data = soc_card_data->mach_priv;
 
 	if (!IS_ERR(card_data->tdmadc_1p8_supply))
 		regulator_disable(card_data->tdmadc_1p8_supply);
@@ -659,10 +669,11 @@ static int mt8167_evb_suspend_post(struct snd_soc_card *card)
 
 static int mt8167_evb_resume_pre(struct snd_soc_card *card)
 {
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
 	struct mt8167_evb_priv *card_data;
 	int ret;
 
-	card_data = snd_soc_card_get_drvdata(card);
+	card_data = soc_card_data->mach_priv;
 
 	/* tdm adc power down */
 	if (!IS_ERR(card_data->tdmadc_1p8_supply)) {
@@ -707,12 +718,13 @@ static struct snd_soc_card mt8167_evb_soc_card = {
 
 static int mt8167_evb_regulator_probe(struct snd_soc_card *card)
 {
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
 	struct mt8167_evb_priv *card_data;
 	int isenable, vol, ret;
 
 	pr_notice("mt8167_evb_regulator_probe!!\r\n");
 
-	card_data = snd_soc_card_get_drvdata(card);
+	card_data = soc_card_data->mach_priv;
 
 	card_data->tdmadc_3p3_supply =
 		devm_regulator_get(card->dev, "tdmadc-3p3v");
@@ -799,7 +811,8 @@ static int mt8167_evb_regulator_probe(struct snd_soc_card *card)
 
 static int mt8167_evb_gpio_probe(struct snd_soc_card *card)
 {
-	struct mt8167_evb_priv *priv = snd_soc_card_get_drvdata(card);
+	struct mtk_soc_card_data *soc_card_data = snd_soc_card_get_drvdata(card);
+	struct mt8167_evb_priv *priv = soc_card_data->mach_priv;
 	int ret, i;
 
 	priv->pinctrl = devm_pinctrl_get(card->dev);
