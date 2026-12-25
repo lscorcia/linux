@@ -278,7 +278,7 @@ endif
 # ---------------------------------------------------
 # ELIAN Objects List
 # ---------------------------------------------------
-HAS_CONFIG_ELIAN_SUPPORT=y
+HAS_CONFIG_ELIAN_SUPPORT=n
 ifeq ($(HAS_CONFIG_ELIAN_SUPPORT),y)
 ccflags-y += -DCONFIG_ELIAN_SUPPORT
 ccflags-y += -I$(src)/elian/lib -I$(src)/elian/os/linux -I$(src)/elian/msc
