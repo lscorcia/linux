@@ -80,7 +80,7 @@ mtk_p2p_cfg80211func_channel_format_switch(IN struct ieee80211_channel *channel,
 
 int mtk_p2p_cfg80211_add_key(struct wiphy *wiphy,
 			     struct net_device *ndev, int link_id,
-			     u8 key_index, bool pairwise, const u8 *mac_addr, struct key_params *params)
+			     u8 key_index, enum nl80211_key_type key_type, const u8 *mac_addr, struct key_params *params)
 {
 	P_GLUE_INFO_T prGlueInfo = NULL;
 	INT_32 i4Rslt = -EINVAL;
@@ -142,7 +142,7 @@ int mtk_p2p_cfg80211_add_key(struct wiphy *wiphy,
 int mtk_p2p_cfg80211_get_key(struct wiphy *wiphy,
 			     struct net_device *ndev, int link_id,
 			     u8 key_index,
-			     bool pairwise,
+			     enum nl80211_key_type key_type,
 			     const u8 *mac_addr, void *cookie, void (*callback) (void *cookie, struct key_params *)
 )
 {
@@ -158,7 +158,8 @@ int mtk_p2p_cfg80211_get_key(struct wiphy *wiphy,
 }
 
 int mtk_p2p_cfg80211_del_key(struct wiphy *wiphy,
-			     struct net_device *ndev, int link_id, u8 key_index, bool pairwise, const u8 *mac_addr)
+			     struct net_device *ndev, int link_id, u8 key_index,
+			     enum nl80211_key_type key_type, const u8 *mac_addr)
 {
 	P_GLUE_INFO_T prGlueInfo = NULL;
 	PARAM_REMOVE_KEY_T prRemoveKey;
