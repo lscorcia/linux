@@ -79,7 +79,7 @@ mtk_p2p_cfg80211func_channel_format_switch(IN struct ieee80211_channel *channel,
 */
 
 int mtk_p2p_cfg80211_add_key(struct wiphy *wiphy,
-			     struct net_device *ndev, int link_id,
+			     struct wireless_dev *ndev, int link_id,
 			     u8 key_index, enum nl80211_key_type key_type, const u8 *mac_addr, struct key_params *params)
 {
 	P_GLUE_INFO_T prGlueInfo = NULL;
@@ -140,7 +140,7 @@ int mtk_p2p_cfg80211_add_key(struct wiphy *wiphy,
 }
 
 int mtk_p2p_cfg80211_get_key(struct wiphy *wiphy,
-			     struct net_device *ndev, int link_id,
+			     struct wireless_dev *ndev, int link_id,
 			     u8 key_index,
 			     enum nl80211_key_type key_type,
 			     const u8 *mac_addr, void *cookie, void (*callback) (void *cookie, struct key_params *)
@@ -158,7 +158,7 @@ int mtk_p2p_cfg80211_get_key(struct wiphy *wiphy,
 }
 
 int mtk_p2p_cfg80211_del_key(struct wiphy *wiphy,
-			     struct net_device *ndev, int link_id, u8 key_index,
+			     struct wireless_dev *ndev, int link_id, u8 key_index,
 			     enum nl80211_key_type key_type, const u8 *mac_addr)
 {
 	P_GLUE_INFO_T prGlueInfo = NULL;
@@ -209,8 +209,8 @@ mtk_p2p_cfg80211_set_default_key(struct wiphy *wiphy,
 	return WLAN_STATUS_SUCCESS;
 }
 
-int mtk_p2p_cfg80211_get_station(struct wiphy *wiphy, struct net_device *ndev,
-					const u8 *mac, struct station_info *sinfo)
+int mtk_p2p_cfg80211_get_station(struct wiphy *wiphy, struct wireless_dev *ndev,
+				 const u8 *mac, struct station_info *sinfo)
 {
 	INT_32 i4RetRslt = -EINVAL;
 	P_GLUE_INFO_T prGlueInfo = (P_GLUE_INFO_T) NULL;
@@ -1118,7 +1118,7 @@ int mtk_p2p_cfg80211_change_bss(struct wiphy *wiphy, struct net_device *dev, str
 	return i4Rslt;
 }				/* mtk_p2p_cfg80211_change_bss */
 
-int mtk_p2p_cfg80211_del_station(struct wiphy *wiphy, struct net_device *dev, struct station_del_parameters *params)
+int mtk_p2p_cfg80211_del_station(struct wiphy *wiphy, struct wireless_dev *dev, struct station_del_parameters *params)
 {
 	P_GLUE_INFO_T prGlueInfo = (P_GLUE_INFO_T) NULL;
 	INT_32 i4Rslt = -EINVAL;

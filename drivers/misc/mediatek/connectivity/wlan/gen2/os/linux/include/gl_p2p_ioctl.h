@@ -302,25 +302,25 @@ int mtk_p2p_cfg80211_change_iface(struct wiphy *wiphy,
 				  enum nl80211_iftype type, struct vif_params *params);
 
 int mtk_p2p_cfg80211_add_key(struct wiphy *wiphy,
-			     struct net_device *ndev,  int link_id,
+			     struct wireless_dev *ndev,  int link_id,
 			     u8 key_index, enum nl80211_key_type key_type, const u8 *mac_addr, struct key_params *params);
 
 int mtk_p2p_cfg80211_get_key(struct wiphy *wiphy,
-			     struct net_device *ndev, int link_id,
+			     struct wireless_dev *ndev, int link_id,
 			     u8 key_index,
 			     enum nl80211_key_type key_type,
 			     const u8 *mac_addr, void *cookie, void (*callback) (void *cookie, struct key_params *)
 );
 
 int mtk_p2p_cfg80211_del_key(struct wiphy *wiphy,
-			     struct net_device *ndev, int link_id, u8 key_index,
+			     struct wireless_dev *ndev, int link_id, u8 key_index,
 			     enum nl80211_key_type key_type, const u8 *mac_addr);
 
 int
 mtk_p2p_cfg80211_set_default_key(struct wiphy *wiphy,
 				 struct net_device *netdev, int link_id, u8 key_index, bool unicast, bool multicast);
 
-int mtk_p2p_cfg80211_get_station(struct wiphy *wiphy, struct net_device *ndev,
+int mtk_p2p_cfg80211_get_station(struct wiphy *wiphy, struct wireless_dev *ndev,
 					const u8 *mac, struct station_info *sinfo);
 
 int mtk_p2p_cfg80211_set_wiphy_params(struct wiphy *wiphy, int link_id, u32 changed);
@@ -365,7 +365,7 @@ int mtk_p2p_cfg80211_mgmt_tx(struct wiphy *wiphy,
 
 int mtk_p2p_cfg80211_stop_ap(struct wiphy *wiphy, struct net_device *dev, unsigned int link_id);
 
-int mtk_p2p_cfg80211_del_station(struct wiphy *wiphy, struct net_device *dev, struct station_del_parameters *params);
+int mtk_p2p_cfg80211_del_station(struct wiphy *wiphy, struct wireless_dev *dev, struct station_del_parameters *params);
 
 int mtk_p2p_cfg80211_set_channel(struct wiphy *wiphy, struct net_device *dev, struct cfg80211_chan_def *chandef);
 
