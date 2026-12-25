@@ -45,6 +45,16 @@ struct _mtk_btif_ *btif_exp_srh_id(unsigned long u_id)
 }
 
 /*-----Normal Mode API declearation-------*/
+static __attribute__((unused))
+char *strncpy(char *dst, const char *src, size_t size)
+{
+	size_t len;
+
+	for (len = 0; len < size; len++)
+		if ((dst[len] = *src))
+			src++;
+	return dst;
+}
 
 /*****************************************************************************
  * FUNCTION

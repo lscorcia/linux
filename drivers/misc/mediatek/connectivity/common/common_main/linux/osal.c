@@ -127,6 +127,17 @@ PINT8 osal_strcpy(PINT8 dst, const PINT8 src)
 }
 EXPORT_SYMBOL(osal_strcpy);
 
+static __attribute__((unused))
+char *strncpy(char *dst, const char *src, size_t size)
+{
+	size_t len;
+
+	for (len = 0; len < size; len++)
+		if ((dst[len] = *src))
+			src++;
+	return dst;
+}
+
 PINT8 osal_strncpy(PINT8 dst, const PINT8 src, UINT32 len)
 {
 	return strncpy(dst, src, len);

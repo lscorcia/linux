@@ -457,6 +457,17 @@ struct KAL_HALT_CTRL_T {
 /* Zero specific memory block */
 #define kalMemZero(pvAddr, u4Size)                  memset(pvAddr, 0, u4Size)
 
+static __attribute__((unused))
+char *strncpy(char *dst, const char *src, size_t size)
+{
+	size_t len;
+
+	for (len = 0; len < size; len++)
+		if ((dst[len] = *src))
+			src++;
+	return dst;
+}
+
 /* string operation */
 #define kalStrCpy(dest, src)                         strcpy(dest, src)
 #define kalStrnCpy(dest, src, n)                      strncpy(dest, src, n)

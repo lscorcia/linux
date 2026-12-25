@@ -832,6 +832,17 @@ static ssize_t driver_flag_read(struct device_driver *drv, char *buf)
 	return snprintf(buf, PAGE_SIZE, "dbg level:%d\n", mtk_btif_dbg_lvl);
 }
 
+static __attribute__((unused))
+char *strncpy(char *dst, const char *src, size_t size)
+{
+	size_t len;
+
+	for (len = 0; len < size; len++)
+		if ((dst[len] = *src))
+			src++;
+	return dst;
+}
+
 static ssize_t driver_flag_set(struct device_driver *drv,
 			       const char *buffer, size_t count)
 {
