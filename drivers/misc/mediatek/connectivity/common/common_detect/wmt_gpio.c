@@ -276,6 +276,7 @@ INT32 wmt_gpio_init(struct platform_device *pdev)
 
 	gpio_ctrl_info.pinctrl_info = devm_pinctrl_get(&pdev->dev);
 	if (gpio_ctrl_info.pinctrl_info) {
+		#if 0
 		for (i = 0; i < GPIO_PIN_ID_MAX; i++) {
 			gpio_ctrl_info.gpio_ctrl_state[i].gpio_num = of_get_named_gpio(node,
 					gpio_pin_name[i], 0);
@@ -376,7 +377,7 @@ INT32 wmt_gpio_init(struct platform_device *pdev)
 			pr_err("wmt_gpio:set GPIO_CHIP_WAKE_UP_PIN to GPIO_PULL_UP done!\n");
 		} else
 			pr_warn("wmt_gpio:it may not be 6632 project, GPIO_CHIP_WAKE_UP_PIN no need config!\n");
-
+		#endif
 		pr_err("wmt_gpio: gpio init done!\n");
 	} else {
 		pr_err("wmt_gpio:can't find pinctrl dev!\n");
