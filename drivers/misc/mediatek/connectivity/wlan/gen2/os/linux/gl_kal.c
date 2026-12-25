@@ -3776,7 +3776,7 @@ VOID kalMetProfilingStart(IN P_GLUE_INFO_T prGlueInfo, IN struct sk_buff *prSkb)
 					 * trace_printk("S|%d|%s|%d\n", current->tgid, "WIFI-CHIP", u2RtpSn);
 					 * //frm_sequence);
 					 */
-#ifdef CONFIG_TRACING
+#if 0 /* ifdef CONFIG_TRACING */
 					__mt_update_tracing_mark_write_addr();
 					if (tracing_mark_write_addr != 0) {
 						event_trace_printk(tracing_mark_write_addr, "S|%d|%s|%d\n",
@@ -3821,7 +3821,7 @@ VOID kalMetProfilingFinish(IN P_ADAPTER_T prAdapter, IN P_MSDU_INFO_T prMsduInfo
 					 * trace_printk("F|%d|%s|%d\n", current->tgid, "WIFI-CHIP", u2RtpSn);
 					 * //frm_sequence);
 					 */
-#ifdef CONFIG_TRACING
+#if 0 /* ifdef CONFIG_TRACING */
 					__mt_update_tracing_mark_write_addr();
 					if (tracing_mark_write_addr != 0) {
 						event_trace_printk(tracing_mark_write_addr, "F|%d|%s|%d\n",
